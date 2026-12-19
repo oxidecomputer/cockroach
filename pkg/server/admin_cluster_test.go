@@ -227,7 +227,7 @@ func TestLivenessAPI(t *testing.T) {
 					"expected node %d liveness to expire in future (after %d), expiration was %d",
 					s.NodeID(),
 					startTime,
-					sl.Expiration,
+					sl.Expiration.WallTime,
 				)
 			}
 			status, ok := resp.Statuses[s.NodeID()]

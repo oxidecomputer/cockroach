@@ -3199,34 +3199,21 @@ func TestReplicaGCRace(t *testing.T) {
 	// Send the heartbeat. Boom. See #11591.
 	// We have to send this multiple times to protect against
 	// dropped messages (see #18355).
-	sendHeartbeat := func() (sent bool) {
+	for attempt := 0; attempt < 5; attempt++ {
 		r := hbReq
-		return fromTransport.SendAsync(&r, rpc.DefaultClass)
-	}
-	if sent := sendHeartbeat(); !sent {
-		t.Fatal("failed to send heartbeat")
-	}
-	heartbeatsSent := 1
-
-	// The receiver of this message should return an error. If we don't get a
-	// quick response, assume that the message got dropped and try sending it
-	// again.
-	select {
-	case pErr := <-errChan:
-		switch pErr.GetDetail().(type) {
-		case *roachpb.RaftGroupDeletedError:
-		default:
-			t.Fatalf("unexpected error type %T: %s", pErr.GetDetail(), pErr)
-		}
-	case <-time.After(time.Second):
-		if heartbeatsSent >= 5 {
-			t.Fatal("did not get expected error")
-		}
-		heartbeatsSent++
-		if sent := sendHeartbeat(); !sent {
+		if !fromTransport.SendAsync(&r, rpc.DefaultClass) {
 			t.Fatal("failed to send heartbeat")
 		}
+		select {
+		case pErr := <-errChan:
+			if _, ok := pErr.GetDetail().(*roachpb.RaftGroupDeletedError); !ok {
+				t.Fatalf("unexpected error type %T: %s", pErr.GetDetail(), pErr)
+			}
+			return
+		case <-time.After(time.Second):
+		}
 	}
+	t.Fatal("did not get expected error")
 }
 
 func requireOnlyAtomicChanges(

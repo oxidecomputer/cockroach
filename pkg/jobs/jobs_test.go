@@ -2202,7 +2202,6 @@ func TestShowJobsWithError(t *testing.T) {
 		frac[0] != '-' {
 		t.Fatalf("%d: invalid row", rowNum)
 	}
-	rowNum++
 }
 
 func TestShowJobWhenComplete(t *testing.T) {

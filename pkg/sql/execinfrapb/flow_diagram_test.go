@@ -166,7 +166,7 @@ func TestPlanDiagramIndexJoin(t *testing.T) {
 
 	compareDiagrams(t, json, expected)
 
-	expectedURL := "https://cockroachdb.github.io/distsqlplan/decode.html#eJy0kkFLw0AQhe_-ivCuLphsPO2pIAUrarX1Jjlss0MJJDtxdwOVkv8u2QhtoZVK6XHm7ZvvzbBb-K8aCsv5yzRZvj8nj9PFFAKWDb3qhjzUJzIISAjkKARaxyV5z26QtvHhzGygUoHKtl0Y2oVAyY6gtghVqAkKH3pV04K0IXeXQsBQ0FUdx0dpsuSGZtbQBgIPXHeN9SrRIlmh6AW4C7vZPug1QWW92ONn5_Oza_Dl-Xx5bf4Oy86QI3MInMhbFP2RkE9c2d-M-bGMrasa7b73E25EMtTzLqhkkp_MKv9zqwX5lq2ngwinJqfDImTWNC7uuXMlvTku45ccy3n0xYYhH0Y1H4uZjVI85r45u8QsLzHnf5rvD8xpX_Q3PwEAAP__4nU76g=="
+	expectedURL := "https://cockroachdb.github.io/distsqlplan/decode.html#eJy0ks1q6zAQhff3KczZ3oH6pyutAiXQlLZpk-6KF4o1BIPtcSUZUozfvcgJJIGkpIQspdGZ79MwPdxXBYXl_GUaLd-fo8fpYgpCI4Zfdc0O6hMJCCkIGXJCa6Vg58SGUj8-nJkNVEwom7bz4TonFGIZqocvfcVQ-NCrihesDdu7GATDXpdVeLwtTZZS86wxvAHhQaqubpyKNEUr5ANBOr_v7bxeM1Qy0AE_uZyf3IKfXs5Pb83fY8UatmyOgZP0P_LhhOSTlM3OMTvl2Nqy1vb70HBDUTjPO6-iSXbWNf3LrBbsWmkcHymc6xyHj7BZj6vaw0lnC36zUowruT3OR6PxwrDz22oWujs_C0u7G-ZhOLkmnF4Tzn4N3x-F4yEf_v0MAOJ1O-o="
 	if url.String() != expectedURL {
 		t.Errorf("expected `%s` got `%s`", expectedURL, url.String())
 	}

@@ -912,7 +912,7 @@ func TestRunWithoutLoop(t *testing.T) {
 	defer leaktest.AfterTest(t)()
 	defer log.Scope(t).Close(t)
 
-	defer ResetConstructors()
+	defer ResetConstructors()()
 	var shouldFailCounter int64
 	var ran, failure int64
 	RegisterConstructor(jobspb.TypeImport, func(job *Job, cs *cluster.Settings) Resumer {

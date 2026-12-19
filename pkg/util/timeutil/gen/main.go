@@ -22,7 +22,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 	"sort"
 	"strings"
 
@@ -48,10 +47,17 @@ var lowercaseTimezones = map[string]string{
 
 func main() {
 	var filenameFlag = flag.String("filename", "lowercase_timezones_generated.go", "filename path")
-	var zoneInfoFlag = flag.String("zoneinfo", filepath.Join(runtime.GOROOT(), "lib", "time", "zoneinfo.zip"), "path to zoneinfo.zip")
+	var zoneInfoFlag = flag.String("zoneinfo", "", "path to zoneinfo.zip (defaults to the Go toolchain's copy)")
 	var crlfmtFlag = flag.String("crlfmt", "crlfmt", "crlfmt binary to use")
 	flag.Parse()
 
+	if *zoneInfoFlag == "" {
+		root, err := exec.Command("go", "env", "GOROOT").Output()
+		if err != nil {
+			log.Fatalf("error locating Go toolchain: %v", err)
+		}
+		*zoneInfoFlag = filepath.Join(strings.TrimSpace(string(root)), "lib", "time", "zoneinfo.zip")
+	}
 	zipdataFile, err := os.Open(*zoneInfoFlag)
 	if err != nil {
 		log.Fatalf("error loading zoneinfo.zip: %+v\n", err)

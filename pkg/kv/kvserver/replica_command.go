@@ -2580,7 +2580,7 @@ func (r *Replica) sendSnapshot(
 	if _, ok := snap.State.Desc.GetReplicaDescriptor(recipient.StoreID); !ok {
 		return errors.Wrapf(errMarkSnapshotError,
 			"attempting to send snapshot that does not contain the recipient as a replica; "+
-				"snapshot type: %s, recipient: s%d, desc: %s", snapType, recipient, snap.State.Desc)
+				"snapshot type: %s, recipient: s%d, desc: %s", snapType, recipient.StoreID, snap.State.Desc)
 	}
 
 	sender, err := r.GetReplicaDescriptor()

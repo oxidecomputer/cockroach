@@ -502,7 +502,6 @@ func TestFileRegistryRollover(t *testing.T) {
 		if registry.mu.registryFilename != "" &&
 			(n == 0 || registry.mu.registryFilename != registryFiles[n-1]) {
 			registryFiles = append(registryFiles, registry.mu.registryFilename)
-			n++
 		}
 	}
 	numAddedEntries := 0

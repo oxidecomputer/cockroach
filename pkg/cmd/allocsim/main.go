@@ -244,10 +244,6 @@ func (a *allocSim) rangeInfo() allocStats {
 		go func(i int) {
 			defer wg.Done()
 			status := a.Nodes[i].StatusClient()
-			if status == nil {
-				// Cluster is shutting down.
-				return
-			}
 			resp, err := status.Metrics(context.Background(), &serverpb.MetricsRequest{
 				NodeId: "local",
 			})

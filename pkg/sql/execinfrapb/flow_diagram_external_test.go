@@ -85,7 +85,7 @@ func TestPlanDiagramTableReaderWrapColumns(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	expectedURL := "https://cockroachdb.github.io/distsqlplan/decode.html#eJyMk1Hr0zAUxd_9FOU-B2w2N7VPggwcqNPNNymX2Fy6YJrE3NStjn53afswFP7Z_yVwz--eEwgnN-BfFio4HT7titPXj8WH3XEHApzX9Fl1xFB9Bwm1gBB9Q8w-TtJtXtjrK1SlAONCnya5FtD4SFDdIJlkCSr4pn5YOpLSFF-WIEBTUsbOsYk4vZsODD9pAAHvve07x1WRzobRMCr8TXFA612LTnWEpRQZuMrBtQABGf4qZ97k4PZB8uuc-U0Ovs0nyzJjlrmnkqsHyeucOfdUcvMgeSuKqyiG_7a4DxRRz-d9OZ1VmvikUJxGh8oNGEmxd1Oz8BJVCMa1aE1nEiqnses5oQqBVETv0CRGf3FojaP51j9QjwJ8n-6t5aRagkqO4vnNPhIH75j-KfVTyeVYCyDd0vJ72PexoS_RN_M1y3iYfbOgidNC5TLs3YLGenzxNwAA__9IF1PL"
+	expectedURL := "https://cockroachdb.github.io/distsqlplan/decode.html#eJyMU09rFTEQv_spljkH3LS2ak6CPLCgVl-9yTLEl-G9YDaJmVnbddnvLtkeioJ5XgL7-7fD8JsF-EcAA3e3H3bd3ef33bvdfgcKYnL00Y7EYL6ChkFBLulAzKlUaNkEN-4BTK_AxzxJhQcFh1QIzALiJRAY-GK_BdqTdVSe96DAkVgfqhiEWN7UB_N3mkHB2xSmMbLp5OQZPaPFn1RmDCkeMdqRsNeqQV60yEsFChr8i5b5qkVen0l-2TK_apGv28m6b5h1a1X64kzyZcvcWpW-OpN8rboH1c1_qXjKVNBt75NYTlbqCBWhgnKyEW2csZDlFGuz8L7YnH08YvCjF7TR4TixoM2ZbMEU0Qtjuo8YfKTtr79gWBWkSZ5ay2KPBEav6v-bvSfOKTL9Uep_JffroIDccTuoBThN5UCfSjpsB_T4ebtNtAGOWB5ZXdNZbmKeBEy_Duuz3wMASBdTyw=="
 	if url.String() != expectedURL {
 		t.Errorf("expected `%s` got `%s`", expectedURL, url.String())
 	}

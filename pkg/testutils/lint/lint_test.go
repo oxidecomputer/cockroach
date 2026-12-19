@@ -1691,11 +1691,11 @@ func TestLint(t *testing.T) {
 				// interface).
 				stream.GrepNot(`pkg/.*.go:.* func .*\.Cause is unused`),
 				// Using deprecated WireLength call.
-				stream.GrepNot(`pkg/rpc/stats_handler.go:.*v.WireLength is deprecated: This field is never set.*`),
+				stream.GrepNot(`pkg/rpc/stats_handler(_test)?\.go:.* \(google.golang.org/grpc/stats.OutTrailer\)\.WireLength is deprecated: This field is never set`),
 				// roachpb/api.go needs v1 Protobuf reflection
-				stream.GrepNot(`pkg/roachpb/api_test.go:.* "github.com/golang/protobuf/proto" is deprecated: Use the "google.golang.org/protobuf/proto" package instead.`),
+				stream.GrepNot(`pkg/roachpb/api_test.go:.* github.com/golang/protobuf/proto is deprecated: Use the "google.golang.org/protobuf/proto" package instead.`),
 				// rpc/codec.go imports the same proto package that grpc-go imports (as of crdb@dd87d1145 and grpc-go@7b167fd6).
-				stream.GrepNot(`pkg/rpc/codec.go:.* "github.com/golang/protobuf/proto" is deprecated: Use the "google.golang.org/protobuf/proto" package instead.`),
+				stream.GrepNot(`pkg/rpc/codec.go:.* github.com/golang/protobuf/proto is deprecated: Use the "google.golang.org/protobuf/proto" package instead.`),
 				// goschedstats contains partial copies of go runtime structures, with
 				// many fields that we're not using.
 				stream.GrepNot(`pkg/util/goschedstats/runtime.*\.go:.*is unused`),
@@ -1711,10 +1711,10 @@ func TestLint(t *testing.T) {
 				// io/ioutil is mostly forwards to functions in other packages, with the
 				// exception of ioutil.ReadDir; we have replaced ioutil.ReadDir with os.ReadDir
 				// where trivial to do so.
-				stream.GrepNot(`pkg/.*.go:.* "io/ioutil" has been deprecated`),
+				stream.GrepNot(`pkg/.*.go:.* io/ioutil has been deprecated`),
 				// The difference in meaning between Temporary and Timeout is non-zero; this
 				// would be a behavior change.
-				stream.GrepNot(`pkg/.*.go:.* (ne|netError).Temporary has been deprecated`),
+				stream.GrepNot(`pkg/.*.go:.* \(net\.Error\)\.Temporary has been deprecated`),
 				// It is unclear how to safely replace these deprecated types.
 				stream.GrepNot(`pkg/.*.go:.* reflect.(Slice|String)Header has been deprecated`),
 				// PtrTo was renamed to PointerTo.

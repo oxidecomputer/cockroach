@@ -519,7 +519,18 @@ func TestExportTargetFileSizeSetting(t *testing.T) {
 	sqlDB.Exec(t, `EXPORT INTO CSV 'nodelocal://0/foo-compressed' WITH chunk_size='10KB',compression='gzip' FROM select i, gen_random_uuid() from generate_series(1, 4000) as i;`)
 	zipFiles, err := os.ReadDir(filepath.Join(dir, "foo-compressed"))
 	require.NoError(t, err)
-	require.GreaterOrEqual(t, len(zipFiles), 6)
+	// gzip buffers writes, so the number of files depends on when it flushes.
+	// Only the final chunk can be smaller than the target.
+	require.Greater(t, len(zipFiles), 1)
+	var smallChunks int
+	for _, file := range zipFiles {
+		info, err := file.Info()
+		require.NoError(t, err)
+		if info.Size() < 10000 {
+			smallChunks++
+		}
+	}
+	require.LessOrEqual(t, smallChunks, 1)
 }
 
 // TestExportProjection verifies that putting projection on top of EXPORT

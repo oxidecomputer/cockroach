@@ -260,8 +260,8 @@ func TestJSONErrors(t *testing.T) {
 		{`{'foo': 1}`, `invalid character '\'' looking for beginning of object key string`},
 		{`{"foo": 01}`, `invalid character '1' after object key:value pair`},
 		{`{`, `unexpected EOF`},
-		{`"\v"`, `invalid character 'v' in string escape code`},
-		{`"\x00"`, `invalid character 'x' in string escape code`},
+		{`"\v"`, "invalid escape sequence `\\v` in string"},
+		{`"\x00"`, "invalid escape sequence `\\x` in string"},
 		{string([]byte{'"', '\n', '"'}), `invalid character`},
 		{string([]byte{'"', 8, '"'}), `invalid character`},
 	}

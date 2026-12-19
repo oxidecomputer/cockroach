@@ -198,10 +198,11 @@ type fauxEncryptedFile struct {
 }
 
 func (f fauxEncryptedFile) Write(b []byte) (int, error) {
+	encrypted := make([]byte, len(b))
 	for i := range b {
-		b[i] = b[i] + 1
+		encrypted[i] = b[i] + 1
 	}
-	return f.File.Write(b)
+	return f.File.Write(encrypted)
 }
 
 func (f fauxEncryptedFile) Read(b []byte) (int, error) {

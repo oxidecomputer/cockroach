@@ -105,6 +105,7 @@ func MakeServer(stopper *stop.Stopper, tlsConfig *tls.Config, handler http.Handl
 
 	// net/http.(*Server).Serve/http2.ConfigureServer are not thread safe with
 	// respect to net/http.(*Server).TLSConfig, so we call it synchronously here.
+	//lint:ignore SA1019 Server.Protocols alone does not set ALPN on our separate TLS listener.
 	if err := http2.ConfigureServer(server.Server, nil); err != nil {
 		log.Fatalf(ctx, "%v", err)
 	}
