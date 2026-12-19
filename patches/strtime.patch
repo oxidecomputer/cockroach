@@ -1,0 +1,10 @@
+--- a/vendor/github.com/knz/strtime/bsdshim.h
++++ b/vendor/github.com/knz/strtime/bsdshim.h
+@@ -2,6 +2,7 @@
+ #define BSDSHIM_H
+ 
+ #include <ctype.h>
++#include <locale.h>
+ #include <string.h>
+ #include <time.h>
+ 

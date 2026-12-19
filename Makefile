@@ -315,7 +315,8 @@ pkg/ui/yarn.installed: pkg/ui/package.json pkg/ui/yarn.lock | bin/.submodules-in
 	rm -rf pkg/ui/node_modules/@types/node
 	touch $@
 
-vendor/modules.txt: go.mod go.sum
+# Rebuild when a patch is modified, even if go.mod and go.sum haven't changed.
+vendor/modules.txt: go.mod go.sum $(wildcard patches/*.patch)
 	$(GO) mod download
 	$(GO) mod vendor
 	$(GO_INSTALL) -v github.com/goware/modvendor
@@ -1600,6 +1601,9 @@ logictest-package = ./pkg/sql/logictest
 logictestopt-package = ./pkg/sql/opt/exec/execbuilder
 terraformgen-package = ./pkg/roachprod/vm/aws/terraformgen
 logictest-bins := bin/logictest bin/logictestopt
+
+# Rebuild binaries when vendored dependencies change.
+$(bins) $(xbins) $(testbins): vendor/modules.txt
 
 # Additional dependencies for binaries that depend on generated code.
 #
