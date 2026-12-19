@@ -81,6 +81,9 @@ func TestRotateCerts(t *testing.T) {
 		if err != nil {
 			return errors.Wrap(err, "could not create request")
 		}
+		// Force a new TLS handshake so each request verifies the server's
+		// current certificate instead of reusing an established connection.
+		req.Close = true
 		resp, err := httpClient.Do(req)
 		if err != nil {
 			return errors.Wrap(err, "http request failed")
