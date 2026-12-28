@@ -8,12 +8,15 @@
  
 --- /dev/null   Fri Aug 19 11:34:48 2022
 +++ b/vendor/github.com/elastic/gosigar/sigar_illumos.go   Fri Aug 19 11:34:48 2022
-@@ -0,0 +1,118 @@
+@@ -0,0 +1,153 @@
 +// Copyright 2020 Oxide Computer Company
 +
 +package gosigar
 +
 +import (
++	"fmt"
++	"math"
++	"os"
 +	"runtime"
 +	"strings"
 +
@@ -29,7 +32,39 @@
 +}
 +
 +func (m *Mem) Get() error {
-+	return ErrNotImplemented{runtime.GOOS}
++	// From <sys/unistd.h> on illumos. x/sys/unix exposes Sysconf
++	// but does not define these selectors.
++	const (
++		scPhysPages   = 500
++		scAvphysPages = 501
++	)
++	pages, err := unix.Sysconf(scPhysPages)
++	if err != nil {
++		return fmt.Errorf("sysconf(_SC_PHYS_PAGES): %w", err)
++	}
++	pageSize := uint64(os.Getpagesize())
++	if pages <= 0 || uint64(pages) > math.MaxUint64/pageSize {
++		return fmt.Errorf("invalid physical page count: %d", pages)
++	}
++	available, err := unix.Sysconf(scAvphysPages)
++	if err != nil {
++		return fmt.Errorf("sysconf(_SC_AVPHYS_PAGES): %w", err)
++	}
++	if available < 0 || available > pages {
++		return fmt.Errorf("invalid available page count: %d of %d", available, pages)
++	}
++
++	total := uint64(pages) * pageSize
++	free := uint64(available) * pageSize
++	// Sysconf does not report reclaimable cache separately.
++	*m = Mem{
++		Total:      total,
++		Free:       free,
++		Used:       total - free,
++		ActualFree: free,
++		ActualUsed: total - free,
++	}
++	return nil
 +}
 +
 +func (s *Swap) Get() error {
